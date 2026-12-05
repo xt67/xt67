@@ -1,10 +1,10 @@
-<a href="https://portfolio-world-three.vercel.app/"><img width="100%" src="https://raw.githubusercontent.com/xt67/xt67/main/assets/portfolio-world.png" alt="Rayan Rahman — enter Portfolio World, my playable 3D island" /></a>
+<a href="https://neurosnake-web.vercel.app/"><img width="100%" src="https://raw.githubusercontent.com/xt67/xt67/main/assets/activity.svg?v=arcade" alt="Rayan Rahman in contribution pixels, with an animated snake. Open the NeuroSnake demo." /></a>
 
-I work on computer vision and robotics. I also taught a [snake to play Snake](https://github.com/xt67/NeuroSnake).
+I work on computer vision and robotics. I trained [NeuroSnake](https://github.com/xt67/NeuroSnake) to play Snake.
+
+<a href="https://portfolio-world-three.vercel.app/"><img width="100%" src="https://raw.githubusercontent.com/xt67/xt67/main/assets/portfolio-world.png?v=arcade" alt="Explore Portfolio World, my playable 3D island" /></a>
 
 [LinkedIn](https://www.linkedin.com/in/rayan-rahman-xt67/)　·　[Instagram](https://www.instagram.com/lol_rayyann/)　·　[ORCID](https://orcid.org/0009-0009-5888-3604)　·　[Email](mailto:rayanrahman088@gmail.com)
-
-<img width="100%" src="https://raw.githubusercontent.com/xt67/xt67/main/assets/activity.svg" alt="My GitHub contributions over the past year, grouped by week" />
 
 <details>
 <summary>Browse my pinned repositories</summary>
