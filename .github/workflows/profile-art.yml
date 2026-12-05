@@ -1,11 +1,11 @@
-name: Refresh profile artwork
+name: Generate profile GitArtwork
 on:
   workflow_dispatch:
   schedule:
     - cron: '41 3 * * *'
   push:
     branches: [main]
-    paths: [render_profile.py, .github/workflows/profile-art.yml]
+    paths: [.github/workflows/profile-art.yml]
 permissions:
   contents: write
 concurrency:
@@ -16,19 +16,27 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
+      - name: Generate RAYAN with jasineri/gitartwork
+        uses: jasineri/gitartwork@2a5734739399e2fdfac00731b42df36bc981863e # v1
+        with:
+          user_name: xt67
+          text: RAYAN
+      - name: Validate and keep the upstream SVG
+        run: |
+          python3 - <<'PY'
+          from xml.etree import ElementTree
+          root = ElementTree.parse('gitartwork.svg').getroot()
+          assert root.tag == '{http://www.w3.org/2000/svg}svg' and len(root), 'Expected GitArtwork SVG'
+          PY
+          mv gitartwork.svg "$RUNNER_TEMP/gitartwork.svg"
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-      - name: Render from the original island image and GitHub's contribution calendar
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Publish the generated file when it changes
         run: |
-          python3 -m pip install --quiet Pillow==11.3.0
-          python3 render_profile.py
-      - name: Publish changed artwork
-        run: |
-          git add -- assets/portfolio-world.png assets/activity.svg
+          cp "$RUNNER_TEMP/gitartwork.svg" gitartwork.svg
+          git add -- gitartwork.svg
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh profile artwork'
+          git commit -m 'Refresh RAYAN with GitArtwork'
           git pull --rebase origin main
           git push origin HEAD:main
