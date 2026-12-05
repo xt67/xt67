@@ -1,4 +1,4 @@
-<a href="https://neurosnake-web.vercel.app/"><img width="100%" src="https://raw.githubusercontent.com/xt67/xt67/main/assets/activity.svg?v=arcade" alt="Rayan Rahman in contribution pixels, with an animated snake. Open the NeuroSnake demo." /></a>
+[![RAYAN generated from xt67’s GitHub contribution graph by GitArtwork](./gitartwork.svg)](https://github.com/jasineri/gitartwork)
 
 I work on computer vision and robotics. I trained [NeuroSnake](https://github.com/xt67/NeuroSnake) to play Snake.
 
