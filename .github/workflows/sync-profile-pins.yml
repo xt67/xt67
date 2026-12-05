@@ -1,0 +1,105 @@
+name: Sync profile pins
+
+on:
+  schedule:
+    - cron: '23 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-pin-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Read the public profile and refresh README
+        shell: bash
+        run: |
+          curl --fail --silent --show-error --retry 2 --max-time 25 \
+            https://github.com/xt67 -o "$RUNNER_TEMP/github-profile.html"
+
+          python3 - "$RUNNER_TEMP/github-profile.html" <<'PY'
+          import json
+          import re
+          import sys
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class ProfilePins(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.paths = []
+                  self.cards = 0
+                  self.gists = 0
+                  self.popular = False
+
+              def handle_starttag(self, tag, attributes):
+                  attrs = dict(attributes)
+                  classes = (attrs.get('class') or '').split()
+                  if tag == 'li' and 'pinned-item-list-item' in classes:
+                      self.cards += 1
+                  tracking = attrs.get('data-hydro-click') or ''
+                  if tag != 'a' or not any(marker in tracking for marker in ('PINNED_REPO', 'PINNED_GIST', 'POPULAR_REPO')):
+                      return
+                  event = json.loads(tracking)
+                  target = event.get('payload', {}).get('target')
+                  if target == 'PINNED_REPO':
+                      path = attrs.get('href') or ''
+                      if not re.fullmatch(r'/[\w-]+/[A-Za-z0-9_.-]+', path, re.ASCII):
+                          raise ValueError(f'Unexpected pinned repository URL: {path!r}')
+                      self.paths.append(path)
+                  elif target == 'PINNED_GIST':
+                      self.gists += 1
+                  elif target == 'POPULAR_REPO':
+                      self.popular = True
+
+          profile_html = Path(sys.argv[1]).read_text(encoding='utf-8')
+          profile = ProfilePins()
+          profile.feed(profile_html)
+          profile.close()
+
+          popular_heading = re.search(r'<h2\b[^>]*>\s*Popular repositories\s*<', profile_html)
+          if profile.paths or profile.gists:
+              if profile.cards != len(profile.paths) + profile.gists:
+                  raise SystemExit('GitHub returned an incomplete pin list. README preserved.')
+          elif not (profile.popular or popular_heading):
+              raise SystemExit('Could not identify the public pin section. README preserved.')
+
+          paths = list(dict.fromkeys(profile.paths))
+          if len(paths) > 6:
+              raise SystemExit('GitHub returned more than six pins. README preserved.')
+          lines = ['## Pinned on GitHub', ''] if paths else []
+          for path in paths:
+              name = path.rsplit('/', 1)[-1].replace('_', r'\_')
+              lines.append(f'- [{name}](https://github.com{path})')
+
+          readme = Path('README.md')
+          current = readme.read_text(encoding='utf-8')
+          start, end = '<!-- pins:start -->', '<!-- pins:end -->'
+          if current.count(start) != 1 or current.count(end) != 1 or current.index(end) < current.index(start):
+              raise SystemExit('Expected one pair of ordered pin markers. README preserved.')
+          before, _, managed = current.partition(start)
+          _, _, after = managed.partition(end)
+          updated = before + '\n'.join([start, *lines, end]) + after
+          if updated != current:
+              readme.write_text(updated, encoding='utf-8')
+          print(f'Found {len(paths)} pinned repositories.')
+          PY
+
+      - name: Commit only pin changes
+        shell: bash
+        run: |
+          if git diff --quiet -- README.md; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- README.md
+          git commit -m 'Sync GitHub profile pins'
+          git push origin HEAD:main
