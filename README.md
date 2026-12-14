@@ -1,6 +1,6 @@
 [![RAYAN generated from xt67’s GitHub contribution graph by GitArtwork](./gitartwork.svg)](https://github.com/jasineri/gitartwork)
 
-I work on computer vision, robotics and AI. I trained My Neurons to play [Snake](https://github.com/xt67/NeuroSnake).
+I work on computer vision, robotics and AI. I trained my Neurons to play [Snake](https://github.com/xt67/NeuroSnake).
 
 <a href="https://portfolio-world-three.vercel.app/"><img width="100%" src="https://raw.githubusercontent.com/xt67/xt67/main/assets/portfolio-world.png?v=arcade" alt="Explore Portfolio World, my playable 3D island" /></a>
 
