@@ -21,3 +21,35 @@ I work on computer vision, robotics and AI. I trained my Neurons to play [Snake]
 <!-- pins:end -->
 
 </details>
+
+<details>
+<summary>Browse all repositories</summary>
+
+<!-- repos:start -->
+## All Repositories (18 active · 17 ★)
+
+_Last synced: 2026-12-21 14:13 IST_
+
+| Repository | Language | Stars | Last Push |
+| --- | --- | ---: | --- |
+| [xt67](https://github.com/xt67/xt67) | Python | 1 | 2026-12-21 |
+| [AutoCar-Sim](https://github.com/xt67/AutoCar-Sim) | Python | 1 | 2026-12-16 |
+| [Pune-AQI-Monitor](https://github.com/xt67/Pune-AQI-Monitor) | Python | 1 | 2026-12-16 |
+| [FlyMath](https://github.com/xt67/FlyMath) | Python | 1 | 2026-12-15 |
+| [portfolio-world](https://github.com/xt67/portfolio-world) | JavaScript | 0 | 2026-12-14 |
+| [CASS](https://github.com/xt67/CASS) | Python | 2 | 2026-12-14 |
+| [Mars-Rover-Terrain-Segmentation](https://github.com/xt67/Mars-Rover-Terrain-Segmentation) | Python | 1 | 2026-12-14 |
+| [ML-Based-Vision](https://github.com/xt67/ML-Based-Vision) | Python | 1 | 2026-12-14 |
+| [Qatar-Water-Intelligence](https://github.com/xt67/Qatar-Water-Intelligence) | Python | 2 | 2026-12-14 |
+| [3D-Building-Reconstruction](https://github.com/xt67/3D-Building-Reconstruction) | Python | 1 | 2026-12-14 |
+| [NeuroSnake](https://github.com/xt67/NeuroSnake) | Python | 1 | 2026-12-14 |
+| [Heartbeat-Classifier](https://github.com/xt67/Heartbeat-Classifier) | Python | 1 | 2026-12-14 |
+| [Blockmates-Lite](https://github.com/xt67/Blockmates-Lite) | JavaScript | 0 | 2026-12-14 |
+| [Blockmates](https://github.com/xt67/Blockmates) | JavaScript | 0 | 2026-12-12 |
+| [AURORA](https://github.com/xt67/AURORA) | Python | 1 | 2026-12-05 |
+| [Robotic-Arm](https://github.com/xt67/Robotic-Arm) | Python | 1 | 2026-09-02 |
+| [SlimZero](https://github.com/xt67/SlimZero) | Python | 1 | 2026-04-14 |
+| [ML-Paper-Reproducibility-Predictor](https://github.com/xt67/ML-Paper-Reproducibility-Predictor) | Python | 1 | 2026-04-02 |
+<!-- repos:end -->
+
+</details>
