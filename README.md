@@ -26,13 +26,17 @@ I work on computer vision, robotics and AI. I trained my Neurons to play [Snake]
 <summary>Browse all repositories</summary>
 
 <!-- repos:start -->
-## All Repositories (18 active · 17 ★)
+## All Repositories (22 active · 17 ★)
 
-_Last synced: 2026-12-21 14:49 IST_
+_Last synced: 2026-12-22 16:09 IST_
 
 | Repository | Language | Stars | Last Push |
 | --- | --- | ---: | --- |
-| [xt67](https://github.com/xt67/xt67) | Python | 1 | 2026-12-21 |
+| [Portfolio](https://github.com/xt67/Portfolio) | — | 0 | 2026-12-22 |
+| [Gesture-Controlled-Robot-Dog-Simulation](https://github.com/xt67/Gesture-Controlled-Robot-Dog-Simulation) | Python | 0 | 2026-12-22 |
+| [Robotic-Arm-Pick-Place-Simulation](https://github.com/xt67/Robotic-Arm-Pick-Place-Simulation) | Python | 0 | 2026-12-22 |
+| [Living-Particle-Network-Simulation](https://github.com/xt67/Living-Particle-Network-Simulation) | Python | 0 | 2026-12-22 |
+| [xt67](https://github.com/xt67/xt67) | Python | 1 | 2026-12-22 |
 | [AutoCar-Sim](https://github.com/xt67/AutoCar-Sim) | Python | 1 | 2026-12-16 |
 | [Pune-AQI-Monitor](https://github.com/xt67/Pune-AQI-Monitor) | Python | 1 | 2026-12-16 |
 | [FlyMath](https://github.com/xt67/FlyMath) | Python | 1 | 2026-12-15 |
